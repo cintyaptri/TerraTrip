@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TerraTrip.com</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", Tahoma, sans-serif;
+            background-color: #f9fdff;
+            color: #333;
+        }
+
+        /* Header */
+        img[src*="header"] {
+            margin-top: 20px;
+            border-radius: 16px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+        /* =========================
+           NAVBAR MODEL SEJAJAR
+        ========================= */
+        table[align="right"] {
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        table[align="right"] td {
+            text-align: center;
+        }
+
+        table[align="right"] a {
+            display: inline-block;
+            margin: 0 12px;
+            padding: 14px 32px;
+            background: linear-gradient(135deg, #00b4d8, #0097B2);
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 30px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+            transition: all 0.3s ease;
+        }
+
+        table[align="right"] a:hover {
+            transform: translateY(-4px);
+            background: linear-gradient(135deg, #0097B2, #007a92);
+        }
+
+        /* Judul */
+        h2 {
+            margin: 40px 0;
+            text-shadow: 2px 2px 6px rgba(0,151,178,0.25);
+            padding-top: 40px;
+        }
+
+        /* Kartu Negara */
+        table[width="500"] {
+            width: 500px;
+            height: 500px;
+            margin: 60px auto;
+            border-spacing: 30px;
+        }
+
+        table[width="500"] img {
+            width: 300px;
+            border-radius: 25px;
+            box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        table[width="500"] img:hover {
+            transform: scale(1.1);
+            box-shadow: 0 18px 35px rgba(0,0,0,0.3);
+        }
+
+  
+        /* Footer */
+        table:last-of-type {
+            width: 100%;
+            background: linear-gradient(135deg, #0097B2, #00b4d8);
+            color: white;
+        }
+
+        table:last-of-type td {
+            font-size: 14px;
+            letter-spacing: 0.5px;
+        }
+        /* WAKTU DI POJOK KANAN */
+#waktuSekarang {
+    position: fixed;
+    top: 15px;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #0097B2;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+    z-index: 1000;
+}
+
+    </style>
+</head>
+
+<body>
+
+<center>
+    <img src="gambar/header.png" width="700">
+    
+
+
+    <table td align="right">  
+        <tr>
+            <td>
+                <a href="index.html">Home</a>
+                <a href="Galerry.html">Gallery</a>
+                <a href="contactus.html">Contact us</a>
+                <a href="aboutus.html">About us</a>
+            </td> 
+        </tr> 
+    </table>  
+<br>
+<br>
+<div id="waktuSekarang" style="
+    margin-top: 15px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #0097B2;
+">
+</div>
+
+<h2 style="color: #0097B2; font-size: 50px; text-align: center; font-style: oblique;">
+        Pilih Negara Yang Ingin Kamu Kunjungi
+    </h2>
+</center>
+
+<table border="0" width="500" height="500">
+    <tr>
+        <td>
+            <a href="Jepang.html">
+                <img src="gambar/Jepanguts.png">
+            </a>
+        </td>
+
+        <td>
+            <a href="Singapura.html">
+                <img src="gambar/SINGAPURAuts.png">
+            </a>
+        </td>
+
+        <td>
+            <a href="Thailand.html">
+                <img src="gambar/thailanduts.png">
+            </a>
+        </td>
+
+        <td>
+            <a href="Turkie.html">
+                <img src="gambar/turkiuts.png">
+            </a>
+        </td>
+    </tr>
+</table>
+
+
+
+<table>
+    <tr>
+        <td height="100" align="center">
+            &copy; CopyRight - [Cintya Rifanesha, (251011700105), 01SIFP002 ]2026
+        </td>
+    </tr>
+    <script>
+function tampilkanWaktu() {
+    const waktu = new Date();
+
+    const namaHari = ["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+    const namaBulan = [
+        "Januari","Februari","Maret","April","Mei","Juni",
+        "Juli","Agustus","September","Oktober","November","Desember"
+    ];
+
+    const hari = namaHari[waktu.getDay()];
+    const tanggal = waktu.getDate();
+    const bulan = namaBulan[waktu.getMonth()];
+    const tahun = waktu.getFullYear();
+
+    const jam = String(waktu.getHours()).padStart(2, '0');
+    const menit = String(waktu.getMinutes()).padStart(2, '0');
+    const detik = String(waktu.getSeconds()).padStart(2, '0');
+
+    document.getElementById("waktuSekarang").innerHTML =
+        `${hari}, ${tanggal} ${bulan} ${tahun} | ${jam}:${menit}:${detik} WIB`;
+}
+
+// update setiap 1 detik
+setInterval(tampilkanWaktu, 1000);
+tampilkanWaktu();
+</script>
+
+</table>
+
+</body>
+</html>
+

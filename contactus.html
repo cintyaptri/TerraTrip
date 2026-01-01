@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TerraTrip.com</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    font-family: "Segoe UI", Tahoma, sans-serif;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0097B2, #6ED3E5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* JUDUL */
+h2 {
+    margin-top: 40px;
+    margin-bottom: 20px;
+    color: #ffffff;
+    font-size: 36px;
+    text-shadow: 2px 4px 10px rgba(0,0,0,0.3);
+}
+
+/* FORM CARD */
+form {
+    background: #ffffff;
+    padding: 30px 35px;
+    border-radius: 16px;
+    width: 90%;
+    max-width: 550px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    animation: fadeIn 0.8s ease;
+}
+
+/* TABLE */
+table {
+    width: 100%;
+}
+td {
+    padding: 10px 5px;
+    vertical-align: top;
+    color: #333;
+    font-size: 14px;
+}
+
+/* INPUT, SELECT, TEXTAREA */
+input[type="text"],
+input[type="number"],
+input[type="password"],
+input[type="date"],
+select,
+textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    outline: none;
+    transition: 0.3s;
+}
+
+/* RADIO & CHECKBOX */
+input[type="radio"],
+input[type="checkbox"] {
+    accent-color: #0097B2;
+    margin-right: 6px;
+}
+
+/* FILE INPUT */
+input[type="file"] {
+    border: none;
+}
+
+/* BUTTON */
+input[type="submit"] {
+    padding: 12px 30px;
+    margin: 15px 8px 0;
+    border-radius: 30px;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+input[type="reset"] {
+    padding: 12px 30px;
+    margin: 15px 8px 0;
+    border-radius: 30px;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+/* BUTTON VARIANT */
+input[value="kirim"] {
+    background: linear-gradient(135deg, #0097B2, #00C2E0);
+    color: white;
+}
+input[value="batal"] {
+    background: linear-gradient(135deg, #0097B2, #00C2E0);
+    color: white;
+}
+input[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+}
+input[type="reset"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+}
+
+/* BACK BUTTON */
+a {
+    display: inline-block;
+    margin: 25px auto 40px;
+    padding: 12px 28px;
+    background: #ffffff;
+    color: #0097B2;
+    border-radius: 30px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 2px solid #ffffff;
+    transition: 0.3s ease;
+}
+
+/* HOVER EFFECT */
+a:hover {
+    background: #0097B2;
+    color: #ffffff;
+    border-color: #0097B2;
+    box-shadow: 0 10px 20px rgba(0,151,178,0.3);
+    transform: translateY(-2px);
+}
+
+
+
+/* ===== POPUP ===== */
+.popup-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+}
+
+.popup-box {
+    background: #ffffff;
+    padding: 35px;
+    border-radius: 18px;
+    text-align: center;
+    width: 90%;
+    max-width: 380px;
+}
+
+.popup-icon {
+    width: 80px;
+    height: 80px;
+    margin: auto;
+    border-radius: 50%;
+    background: #0097B2;
+    color: white;
+    font-size: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.popup-box button {
+    margin-top: 20px;
+    padding: 12px 30px;
+    border-radius: 30px;
+    border: none;
+    background: #0097B2;
+    color: white;
+    cursor: pointer;
+}
+/* GROUP BUTTON */
+.btn-group {
+    display: flex;
+    justify-content: center;
+    gap: 15px; /* jarak antar tombol */
+    margin-top: 20px;
+}
+
+
+</style>
+</head>
+
+<body>
+
+<h2>Formulir Pendaftaran Keanggotaan TerraTrip</h2>
+
+<form id="formTerraTrip">
+<table>
+<tr>
+<td>Nama</td>
+<td><input type="text" name="Nama" size="20" placeholder="Masukkan Nama Anda" required> 
+</td>
+</tr>
+
+<tr>
+<td>NIK</td>
+<td><input type="number" name="NIK" size="40" placeholder="Masukkan NIK Anda" required> 
+</td>
+</tr>
+
+<tr>
+<td>Password</td>
+<td><input type="password" name="pswd" size="20" placeholder="Masukkan Password Anda" required> 
+</td>
+</tr>
+
+<tr>
+<td>Alamat</td>
+<td><textarea cols="40" rows="3"name="alamat" placeholder="Masukkan Alamat Anda" required></textarea></td>
+</tr>
+
+<tr>
+<td>Kota</td>
+<td>
+<select name="kota" required>
+<option>--Pilih Kota--</option>
+<option>Jakarta</option>
+<option>Palembang</option>
+<option>Makassar</option>
+<option>Tangerang Selatan</option>
+</select>
+</td>
+</tr>
+
+<tr>
+<td>Jenis Kelamin</td>
+<td>
+<input type="radio" name="JK" value="laki-laki">laki-laki 
+<input type="radio" name="JK" value="Perempuan">Perempuan
+</td>
+</tr>
+
+<tr>
+<td>Tanggal Lahir</td>
+<td><input type="date" name="tgl" required></td>
+</tr>
+
+<tr>
+<td>Pekerjaan</td>
+<td><input type="text" name="pekerjaan" size="20" placeholder="Masukkan Pekerjaan anda" required></td>
+</tr>
+
+<tr>
+<td>Hobby</td>
+<td>
+<input type="checkbox" name="hobby" value="mancing">mancing<br> 
+<input type="checkbox" name="hobby" value="menyanyi">menyanyi<br> 
+<input type="checkbox" name="hobby" value="Mendaki">Mendaki<br> 
+<input type="checkbox" name="hobby" value="Menyelam">Menyelam<br>
+</td>
+</tr>
+
+<tr>
+<td>Foto Trip</td>
+<td><input type="file" name="file" required></td>
+</tr>
+
+<tr>
+    
+<td colspan="2">
+    <div class="btn-group">
+        <input type="submit" value="kirim">
+        <input type="reset" value="batal">
+    </div>
+</td>
+
+</tr>
+</table>
+</form>
+
+<a href="TerraTrip2.html">Go back</a>
+
+<!-- POPUP -->
+<div class="popup-overlay" id="successPopup">
+    <div class="popup-box">
+        <div class="popup-icon">✓</div>
+        <h3>Berhasil!</h3>
+        <p>Data berhasil dikirim</p>
+        <button onclick="closePopup()">OK</button>
+    </div>
+</div>
+
+<script>
+const form = document.getElementById("formTerraTrip");
+const popup = document.getElementById("successPopup");
+
+form.addEventListener("submit", function(e) {
+    e.preventDefault();
+    popup.style.display = "flex";
+});
+
+function closePopup() {
+    popup.style.display = "none";
+    form.reset();
+}
+</script>
+
+</body>
+</html>
